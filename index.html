@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12241f">
+  <meta name="description" content="Discover refined stays and book your room at NOVOTEL RESTAURANT in Kenya.">
+  <title>NOVOTEL RESTAURANT | A stay worth remembering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar" id="home">
+    <a class="brand" href="#" aria-label="Novotel Restaurant home">
+      <span class="brand-mark">N</span>
+      <span class="brand-copy"><strong>NOVOTEL</strong><small>RESTAURANT &amp; STAYS</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#rooms">Our rooms</a>
+      <a href="#experience">The experience</a>
+    </nav>
+    <div class="top-actions">
+      <button class="text-button" id="history-link" type="button" hidden>My bookings</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">☾</span></button>
+      <button class="button button-outline" id="account-button" type="button">Sign in</button>
+      <button class="button button-dark" id="admin-button" type="button">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow light-eyebrow"><span></span> YOUR KENYAN ESCAPE</p>
+        <h1 id="hero-title">A little more<br><em>room to unwind.</em></h1>
+        <p class="hero-intro">Thoughtful hospitality, beautiful rooms, and a stay that feels entirely your own.</p>
+        <a class="button button-gold" href="#rooms">Discover your stay <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-caption">A WARM WELCOME, EVERY TIME <span>·</span> KENYA</div>
+      <div class="hero-index"><span>01</span> / 03</div>
+    </section>
+
+    <section class="booking-strip" aria-label="Find a room">
+      <div class="booking-heading">
+        <span class="booking-icon" aria-hidden="true">⌖</span>
+        <span><strong>Find your stay</strong><small>Choose your dates to see availability</small></span>
+      </div>
+      <label class="date-field"><span>CHECK IN</span><input id="check-in" type="date" aria-label="Check-in date"></label>
+      <label class="date-field"><span>CHECK OUT</span><input id="check-out" type="date" aria-label="Check-out date"></label>
+      <button class="button button-dark search-button" id="check-availability" type="button">Check availability <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="welcome section-wrap" id="experience">
+      <div class="welcome-overline"><span>01</span><i></i> THE NOVOTEL EXPERIENCE</div>
+      <div class="welcome-content">
+        <h2>Rest easy.<br><em>Stay beautifully.</em></h2>
+        <div class="welcome-note">
+          <p>Whether you’re here for a quick escape or a longer stay, find your perfect pace in rooms designed for comfort, calm, and a touch of the extraordinary.</p>
+          <span class="signature">Karibu sana <b>— Welcome</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms-section" id="rooms">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> FIND YOUR PERFECT ROOM</p>
+            <h2>Stay a little <em>longer.</em></h2>
+          </div>
+          <p class="section-aside">Ten thoughtfully appointed room styles, from city stays to spacious apartments.</p>
+        </div>
+        <div class="room-view-tabs" role="tablist" aria-label="Room views">
+          <button class="room-view-tab active" id="rooms-tab" type="button" role="tab" aria-selected="true" aria-controls="rooms-view">Rooms</button>
+          <button class="room-view-tab" id="gallery-tab" type="button" role="tab" aria-selected="false" aria-controls="gallery-view">Photo gallery <span>30</span></button>
+        </div>
+        <p class="availability-message" id="availability-message" role="status"></p>
+        <div id="rooms-view" role="tabpanel" aria-labelledby="rooms-tab">
+          <div class="room-grid" id="room-grid" aria-live="polite"></div>
+        </div>
+        <div id="gallery-view" role="tabpanel" aria-labelledby="gallery-tab" hidden>
+          <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filter photos by room type"></div>
+          <div class="photo-gallery-grid" id="photo-gallery-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="quote-image"></div>
+      <div class="quote-copy">
+        <span class="quote-mark">“</span>
+        <blockquote>It’s the little things that make a stay feel like yours.</blockquote>
+        <p>THE NOVOTEL PROMISE</p>
+      </div>
+    </section>
+
+    <section class="guest-section section-wrap" id="guest-area" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> YOUR STAYS</p>
+          <h2>Booking <em>history.</em></h2>
+        </div>
+        <button class="text-button" id="sign-out" type="button">Sign out</button>
+      </div>
+      <a class="button button-outline dashboard-browse" href="#rooms">Browse available rooms <span aria-hidden="true">→</span></a>
+      <div id="guest-bookings" class="booking-list"></div>
+      <a class="button button-outline dashboard-home" href="#home"><span aria-hidden="true">←</span> Back home</a>
+    </section>
+
+    <section class="admin-section section-wrap" id="admin-area" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> PROPERTY OVERVIEW</p>
+          <h2>Admin <em>dashboard.</em></h2>
+        </div>
+        <button class="text-button" id="admin-sign-out" type="button">Sign out</button>
+      </div>
+      <div class="admin-stats" id="admin-stats"></div>
+      <div class="admin-columns">
+        <div>
+          <h3>Manage rooms &amp; nightly rates</h3>
+          <div id="admin-rooms" class="admin-room-list"></div>
+          <form id="add-room-form" class="add-room-form">
+            <h4>Add a room</h4>
+            <label>Room ID<input name="id" required placeholder="e.g. STD-104"></label>
+            <label>Room type<select name="type" id="add-room-type"></select></label>
+            <label>Price per night (KSh)<input name="price" type="number" min="100" step="100" required placeholder="8500"></label>
+            <button class="button button-dark" type="submit">Add room</button>
+          </form>
+        </div>
+        <div>
+          <h3>Reservations</h3>
+          <div class="reservation-filters" id="admin-booking-filters" role="group" aria-label="Filter reservations"></div>
+          <div id="admin-bookings" class="booking-list"></div>
+          <h3 class="users-heading">Guest accounts</h3>
+          <div id="admin-users" class="user-list"></div>
+        </div>
+      </div>
+      <a class="button button-outline dashboard-home" href="#home"><span aria-hidden="true">←</span> Back home</a>
+    </section>
+
+    <section class="closing-banner">
+      <p class="eyebrow light-eyebrow"><span></span> YOUR NEXT CHAPTER STARTS HERE</p>
+      <h2>Make room for <em>something lovely.</em></h2>
+      <a class="button button-gold" href="#rooms">Explore rooms <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <section class="map-section" aria-labelledby="map-title">
+    <div class="map-heading">
+      <p class="eyebrow"><span></span> FIND US IN NAIROBI</p>
+      <h2 id="map-title">A warm welcome <em>in Westlands.</em></h2>
+      <p>Visit Novotel Nairobi Westlands, Nairobi, Kenya.</p>
+    </div>
+    <div class="map-frame">
+      <iframe title="Map showing Novotel Nairobi Westlands in Nairobi, Kenya" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Novotel%20Nairobi%20Westlands%2C%20Nairobi%2C%20Kenya&z=15&output=embed"></iframe>
+      <a class="button button-dark map-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Novotel+Nairobi+Westlands%2C+Nairobi%2C+Kenya" target="_blank" rel="noopener noreferrer">Open directions <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="amenities">
+      <div class="amenities-heading">
+        <p class="eyebrow"><span></span> THOUGHTFUL EXTRAS</p>
+        <h2>Make yourself <em>at home.</em></h2>
+      </div>
+      <ul class="amenities-list">
+        <li><span aria-hidden="true">⌁</span> Free Wi-Fi</li>
+        <li><span aria-hidden="true">♨</span> Restaurant</li>
+        <li><span aria-hidden="true">⌁</span> Fitness center</li>
+        <li><span aria-hidden="true">❄</span> Air conditioned</li>
+        <li><span aria-hidden="true">☕</span> Free breakfast</li>
+        <li><span aria-hidden="true">🍸</span> Bar</li>
+        <li><span aria-hidden="true">✦</span> Spa</li>
+        <li><span aria-hidden="true">♿</span> Wheelchair accessible</li>
+        <li><span aria-hidden="true">P</span> Free parking</li>
+        <li><span aria-hidden="true">≋</span> Pool</li>
+        <li><span aria-hidden="true">ϟ</span> EV charger</li>
+        <li><span aria-hidden="true">♧</span> Room service</li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark">N</span>
+        <span class="brand-copy"><strong>NOVOTEL</strong><small>RESTAURANT &amp; STAYS</small></span>
+      </a>
+      <p>Considered comfort. A warm Kenyan welcome.</p>
+      <span>© <span id="year"></span> NOVOTEL RESTAURANT</span>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="auth-modal">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="modal-body">
+      <p class="eyebrow"><span></span> WELCOME TO NOVOTEL</p>
+      <h2 id="auth-title">Welcome <em>back.</em></h2>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-mode="signin">Sign in</button>
+        <button type="button" class="auth-tab" data-mode="signup">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label class="auth-signup-only" hidden>First name<input name="firstName" autocomplete="given-name"></label>
+        <label class="auth-signup-only" hidden>Second name<input name="lastName" autocomplete="family-name"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <label class="show-password"><input type="checkbox" id="show-password"> Show password</label>
+        <p class="form-error" id="auth-error" role="alert"></p>
+        <button class="button button-dark modal-submit" id="auth-submit" type="submit">Sign in</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="admin-modal">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="modal-body">
+      <p class="eyebrow"><span></span> STAFF ACCESS</p>
+      <h2>Administrator <em>sign in.</em></h2>
+      <form id="admin-form">
+        <label>Admin access code<input name="code" type="password" autocomplete="current-password" required></label>
+        <label class="show-password"><input type="checkbox" id="show-admin-password"> Show password</label>
+        <p class="form-error" id="admin-error" role="alert"></p>
+        <button class="button button-dark modal-submit" type="submit">Open dashboard</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="booking-modal">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close">×</button></form>
+    <div class="modal-body">
+      <p class="eyebrow"><span></span> YOUR STAY, YOUR WAY</p>
+      <h2>Confirm your <em>stay.</em></h2>
+      <div id="booking-summary" class="booking-summary"></div>
+      <form id="booking-form">
+        <label>Check in<input name="checkIn" type="date" required></label>
+        <label>Check out<input name="checkOut" type="date" required></label>
+        <div class="review-booking" id="review-booking" aria-live="polite"></div>
+        <label class="show-password booking-agreement"><input name="confirmDetails" type="checkbox" required> I have checked these guest, room, date, and price details.</label>
+        <p class="form-error" id="booking-error" role="alert"></p>
+        <button class="button button-dark modal-submit" type="submit">Confirm details &amp; book</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal photo-modal" id="photo-modal">
+    <form method="dialog" class="modal-close-form"><button class="modal-close" aria-label="Close photo">×</button></form>
+    <div class="photo-modal-body">
+      <img id="photo-modal-image" src="" alt="">
+      <p id="photo-modal-caption"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
